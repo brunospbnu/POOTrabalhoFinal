@@ -32,7 +32,7 @@ public class Jogador implements Serializable{
 	}
 
 	public void setNomeJogador(String nomeJgador) throws NomeInvalidoException {
-		if (nomeJgador == null || nomeJgador.length() < 3) {
+		if (nomeJgador == null || nomeJgador.length() < 3 || nomeJgador.isBlank()) {
 			throw new NomeInvalidoException("O nome do Jogador");
 		}
 		this.nomeJogador = nomeJgador;
