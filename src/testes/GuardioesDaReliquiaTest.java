@@ -87,6 +87,14 @@ class GuardioesDaReliquiaTest {
 		guerreiro.receberDano(20);
 		int danoSofridoSemDefesa = vidaAntesSegundoGolpe - guerreiro.getVidaAtual();
 		assertEquals(20, danoSofridoSemDefesa, "Após um golpe, a defesa deve expirar.");
+		
+		/*
+		 * O terceiro parâmetro do assertEquals(esperado, obtido, mensagem) é uma mensagem personalizada de falha (opcional).
+		 * Quando o teste passa: esse texto é ignorado e não aparece em lugar nenhum.
+		 * Quando o teste falha: o JUnit exibe essa frase no relatório de erro junto com os valores, 
+		 * facilitando identificar o motivo sem precisar abrir o código na hora.
+		 * 
+		 */
 	}
 
 	@Test
@@ -269,7 +277,7 @@ class GuardioesDaReliquiaTest {
 	void extra04_rankingOrdenacaoDesempateEPersistencia(@TempDir Path pastaTemp) throws Exception {
 		Ranking ranking = new Ranking(pastaTemp.toString());
 
-		Jogador j1 = new Jogador("Carlos", 500);
+		Jogador j1 = new Jogador("Carlos", 500); // nome, pontuação.
 		j1.setClassePersonagem("Mago");
 		Jogador j2 = new Jogador("Ana", 500);
 		j2.setClassePersonagem("Arqueiro");
