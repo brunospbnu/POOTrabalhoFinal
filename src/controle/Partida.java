@@ -10,6 +10,14 @@ import excecoes.ValorMenorQue0Exception;
 import excecoes.ValorMenorQue1Exception;
 import modelo.*;
 
+
+/**
+ * Controla todo o fluxo de uma partida de Guardiões da Relíquia, gerenciando
+ * o jogador, o personagem escolhido, a sequência de encontros, os turnos de
+ * combate, o cálculo de pontuação final e o registro no ranking.
+ *
+ * @author Bruno Schwabe Patrício, Davi Nathan Hames
+ */
 public class Partida implements Serializable {
 
 	/**
@@ -32,7 +40,17 @@ public class Partida implements Serializable {
 	
 	
 	// CONSTRUTOR: -----------------------------------
-
+	
+	/**
+	 * Inicia uma nova partida criando o jogador, instanciando a classe de herói
+	 * selecionada com inventário inicial de 2 poções e gerando a sequência de inimigos.
+	 *
+	 * @param nmJogador     nome do jogador
+	 * @param opcaoDeClasse índice da classe escolhida (0-Guerreiro, 1-Mago, 2-Arqueiro)
+	 * @throws IllegalArgumentException se a opção de classe for inválida
+	 * @throws ObjetoNuloException      se algum objeto obrigatório for nulo
+	 * @throws ValorMenorQue1Exception  se algum atributo numérico inicial for inválido
+	 */
 	public Partida(String nmJogador, int opcaoDeClasse) throws IllegalArgumentException, ObjetoNuloException, ValorMenorQue1Exception {
 		// 1. Instancia o jogador com o nome recebido do Menu
 		jogadorPartida = new Jogador(nmJogador, 0);
@@ -158,7 +176,12 @@ public class Partida implements Serializable {
 	
 	// METODOS PRINCIPAIS ----------------------------------
 	
-	
+	/**
+	 * Cria a lista ordenada de inimigos da campanha: Goblin Batedor (Encontro 1),
+	 * Esqueleto Arqueiro (Encontro 2) e Bruxa Sombria (Encontro 3 - Chefe).
+	 *
+	 * @return lista contendo os 3 inimigos iniciais da partida
+	 */
 	public List<Inimigo> gerarInimigosIniciais() {
 		List<Inimigo> lista = new ArrayList<>();
 
@@ -177,7 +200,18 @@ public class Partida implements Serializable {
 	
 	
 	
-	
+	/**
+	 * Executa a ação escolhida pelo jogador no turno atual e, caso o inimigo
+	 * sobreviva, dispara a ação automática do inimigo. Também atualiza o status
+	 * de vitória ou derrota e registra o resumo no histórico.
+	 *
+	 * @param acaoEscolhida código da ação (1-Atacar, 2-Defender, 3-Poção, 4-Habilidade)
+	 * @return texto descritivo com os eventos ocorridos no turno
+	 * @throws IllegalArgumentException se a partida já estiver finalizada, a ação for inválida
+	 *                                  ou o inimigo já estiver derrotado (exceto uso de poção)
+	 * @throws ObjetoNuloException      se o alvo da ação for nulo
+	 * @throws ValorMenorQue1Exception  se algum cálculo de dano ou cura for inválido
+	 */
 	public String executarAcaoTurno(int acaoEscolhida) throws IllegalArgumentException, ObjetoNuloException, ValorMenorQue1Exception {
 		
 		if (isFinalizada()) {
@@ -247,7 +281,12 @@ public class Partida implements Serializable {
 	
 	
 	
-	
+	/**
+	 * Avança a partida para o próximo encontro, atualizando o inimigo atual ou
+	 * encerrando o jogo com vitória caso todos os 3 encontros tenham sido vencidos.
+	 *
+	 * @return mensagem indicando o novo encontro ou a vitória final
+	 */
 	public String avancarEncontro() {
 
 		String textoDeRetorno = "";
@@ -272,8 +311,16 @@ public class Partida implements Serializable {
 
 	
 	
+	/**
+	 * Calcula a pontuação final da partida somando bônus de vitória, poções
+	 * restantes, recompensas dos inimigos e eficiência de turnos, atualizando a
+	 * pontuação e o resultado ("Vitória" ou "Derrota") no {@link Jogador}.
+	 *
+	 * @return texto com a pontuação final obtida
+	 * @throws ValorMenorQue0Exception se ocorrer tentativa de atribuir pontuação negativa
+	 */
 	
-// Deixei tudo comentado e explicado a maneira que esse método funciona.
+	// Deixei tudo comentado e explicado a maneira que esse método funciona.
 	public String calcularPontuacaoFinal() throws ValorMenorQue0Exception {
 		
 		String textoDeRetorno = "";
@@ -327,7 +374,12 @@ public class Partida implements Serializable {
 		
 		return textoDeRetorno;
 	}
-
+	
+	/**
+	 * Verifica se a partida já foi encerrada por vitória ou derrota.
+	 *
+	 * @return {@code true} se o status for diferente de {@link StatusPartida#EM_ANDAMENTO}
+	 */
 	public boolean isFinalizada() {
 		boolean finalizada = false;
 		if (getStatusPartida() != StatusPartida.EM_ANDAMENTO) {
@@ -337,7 +389,13 @@ public class Partida implements Serializable {
 
 	}
 	
-	
+	/**
+	 * Registra o resultado final do jogador no arquivo de ranking da pasta informada,
+	 * garantindo que a mesma partida não seja gravada mais de uma vez.
+	 *
+	 * @param caminhoPasta diretório onde o arquivo {@code ranking.txt} é armazenado
+	 * @throws IOException se ocorrer erro ao carregar ou salvar o arquivo de ranking
+	 */
 	public void registrarNoRanking(String caminhoPasta) throws IOException {
 		if (!isFinalizada() || rankingRegistrado) {
 			return;

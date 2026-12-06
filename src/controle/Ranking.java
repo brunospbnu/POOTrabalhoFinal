@@ -15,6 +15,14 @@ import java.util.List;
 import excecoes.ObjetoNuloException;
 import modelo.Jogador;
 
+
+/**
+ * Gerencia a lista de pontuações dos jogadores, aplicando ordenação com
+ * critérios de desempate e persistência segura em arquivo de texto UTF-8
+ * ({@code ranking.txt}) via arquivo temporário.
+ *
+ * @author Bruno Schwabe Patrício, Davi Nathan Hames
+ */
 public class Ranking {
 
 	private final String assinaturaArquivo = "GUARDIOES_DA_RELIQUIA_RANKING";
@@ -25,7 +33,13 @@ public class Ranking {
 
 	private List<Jogador> jogadores;
 	private String caminhoArquivo;
-
+	
+	
+	/**
+	 * Cria um gerenciador de ranking associado ao diretório informado.
+	 *
+	 * @param caminhoPasta caminho da pasta onde o arquivo {@code ranking.txt} será salvo
+	 */
 	public Ranking(String caminhoPasta) {
 		this.jogadores = new ArrayList<>();
 		setCaminhoArquivo(caminhoPasta);
@@ -54,7 +68,16 @@ public class Ranking {
 	}
 
 	// METODOS PRINCIPAIS: ---------------------------------------------
-
+	
+	
+	/**
+	 * Adiciona um jogador ao ranking, atualiza seu resultado (se informado)
+	 * e reordena a lista automaticamente.
+	 *
+	 * @param jogadorInformado jogador a ser registrado no ranking
+	 * @param resultado        resultado final da partida ("Vitória" ou "Derrota")
+	 * @throws ObjetoNuloException se o jogador informado for nulo
+	 */
 	public void addPontuacaoJogador(Jogador jogadorInformado, String resultado) {
 		if (jogadorInformado == null) {
 			throw new ObjetoNuloException("O jogador");
@@ -119,7 +142,14 @@ public class Ranking {
 		// 3º critério: ordem alfabética crescente pelo nome
 		return atual.getNomeJogador().compareToIgnoreCase(proximo.getNomeJogador()) > 0;
 	}
-
+	
+	/**
+	 * Grava o ranking ordenado em {@code ranking.txt} (codificação UTF-8) usando
+	 * escrita em arquivo temporário ({@code ranking.tmp}) seguida de substituição
+	 * segura, incluindo assinatura e versão do formato.
+	 *
+	 * @throws IOException se ocorrer falha na gravação ou movimentação do arquivo
+	 */
 	public void salvarNoArquivo() throws IOException {
 		Path pasta = Paths.get(caminhoArquivo);
 		if (!Files.exists(pasta) || !Files.isDirectory(pasta)) {
@@ -168,7 +198,14 @@ public class Ranking {
 			throw new IOException("Falha ao gravar o arquivo de ranking: " + ex.getMessage(), ex);
 		}
 	}
-
+	
+	/**
+	 * Carrega os registros de {@code ranking.txt}, validando assinatura, versão e
+	 * integridade das colunas, e ordena a lista carregada. Se o arquivo ainda não
+	 * existir, inicializa o ranking vazio.
+	 *
+	 * @throws IOException se o arquivo estiver vazio, corrompido ou com versão incompatível
+	 */
 	public void carregarDoArquivo() throws IOException {
 		Path pasta = Paths.get(caminhoArquivo);
 		if (!Files.exists(pasta) || !Files.isDirectory(pasta)) {

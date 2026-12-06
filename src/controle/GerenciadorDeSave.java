@@ -12,6 +12,14 @@ import java.nio.file.StandardCopyOption;
 
 import excecoes.ObjetoNuloException;
 
+
+/**
+ * Gerencia a persistência segura das partidas em arquivo binário
+ * ({@code partidaSalva.dat}), utilizando validação de assinatura, versão de
+ * formato, verificação de consistência e gravação atômica via arquivo temporário.
+ *
+ * @author Bruno Schwabe Patrício, Davi Nathan Hames
+ */
 public class GerenciadorDeSave {
 
 	private final String assinaturaArquivo = "GUARDIOES_DA_RELIQUIA_SAVE";
@@ -21,12 +29,20 @@ public class GerenciadorDeSave {
 
 	private String caminhoArquivo;
 
-	// gets e sets ----------------
-
+	
+	/**
+	 * Inicializa o gerenciador apontando para o diretório onde os arquivos de
+	 * salvamento serão gravados e lidos.
+	 *
+	 * @param caminhoInformado caminho da pasta de dados
+	 * @throws IllegalArgumentException se o caminho informado for nulo ou vazio
+	 */
 	public GerenciadorDeSave(String caminhoInformado) {
 		setCaminhoArquivo(caminhoInformado);
 	}
-
+	
+	
+	// gets e sets ----------------
 	public String getCaminhoArquivo() {
 		return caminhoArquivo;
 	}
@@ -39,7 +55,18 @@ public class GerenciadorDeSave {
 	}
 
 	// Métodos principais: --------------------------------------------------
-
+	
+	
+	/**
+	 * Carrega uma partida salva a partir de {@code partidaSalva.dat}, validando
+	 * a assinatura, a versão do formato e a consistência dos dados desserializados.
+	 *
+	 * @return instância da {@link Partida} recuperada do arquivo
+	 * @throws IOException              se o arquivo estiver corrompido, incompatível ou inconsistente
+	 * @throws IllegalArgumentException se o caminho configurado não for uma pasta válida
+	 * @throws ClassNotFoundException   se a classe serializada não for encontrada
+	 * @throws FileNotFoundException    se não existir arquivo de salvamento na pasta
+	 */
 	public Partida carregarPartida() throws IOException, IllegalArgumentException, ClassNotFoundException, FileNotFoundException {
 
 		Path pasta = Paths.get(caminhoArquivo);
@@ -81,6 +108,17 @@ public class GerenciadorDeSave {
 		}
 	}
 
+	
+	/**
+	 * Salva o estado da partida em disco de forma segura, gravando primeiro em
+	 * {@code partidaSalva.tmp} e substituindo {@code partidaSalva.dat} apenas após
+	 * a conclusão sem erros. Só permite salvar quando o inimigo atual foi derrotado.
+	 *
+	 * @param partidaInformada partida que será persistida
+	 * @throws IllegalArgumentException se o inimigo atual ainda estiver vivo ou a pasta for inválida
+	 * @throws IOException              se ocorrer falha de escrita ou movimentação do arquivo
+	 * @throws ObjetoNuloException      se a partida informada for nula
+	 */
 	public void salvarPartida(Partida partidaInformada) throws IllegalArgumentException, IOException, ObjetoNuloException {
 
 		if (partidaInformada == null) {

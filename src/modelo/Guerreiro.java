@@ -2,6 +2,13 @@ package modelo;
 
 import excecoes.RecursoInsuficienteException;
 
+/**
+ * Representa a classe jogável Guerreiro, especializada em alta resistência
+ * física e uso do recurso Força para a habilidade Quebra-Guarda.
+ *
+ * @author Bruno Schwabe Patrício, Davi Nathan Hames
+ */
+
 public class Guerreiro extends Personagem {
 
 	/**
@@ -9,15 +16,38 @@ public class Guerreiro extends Personagem {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-
+	/**
+	 * Constrói um personagem da classe Guerreiro com os atributos especificados.
+	 *
+	 * @param nome                   nome da classe do personagem
+	 * @param danoBase               dano base de ataque
+	 * @param vidaMaxima             vida máxima
+	 * @param vidaAtual              vida atual
+	 * @param recursoAtual           quantidade atual de Força
+	 * @param recursoMaximo          capacidade máxima de Força
+	 * @param estaDefendendo         indica se inicia em postura de defesa
+	 * @param mochila                inventário de poções do personagem
+	 * @param custoRecursoHabilidade custo de Força para usar a habilidade especial
+	 */
+	
+	
 	public Guerreiro(String nome, int danoBase, int vidaMaxima, int vidaAtual, int recursoAtual,  int recursoMaximo,
 			boolean estaDefendendo, Inventario mochila, int custoRecursoHabilidade) {
 		
 		super(nome, danoBase, vidaMaxima, vidaAtual, recursoAtual, recursoMaximo, estaDefendendo, mochila, custoRecursoHabilidade);
 		
 	}
-
-
+	
+	
+	/**
+	 * Executa a habilidade Quebra-Guarda, causando o dobro do {@code danoBase}
+	 * no inimigo alvo e consumindo o custo de Força configurado.
+	 *
+	 * @param alvo inimigo que receberá o golpe
+	 * @return relato textual da habilidade e do dano causado
+	 * @throws RecursoInsuficienteException se não houver Força suficiente
+	 */
+	
 	@Override
 	public String usarHabilidade(Inimigo alvo) throws RecursoInsuficienteException{
 		

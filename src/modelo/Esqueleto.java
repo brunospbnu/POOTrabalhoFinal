@@ -1,12 +1,29 @@
 package modelo;
 
+/**
+ * Representa o inimigo Esqueleto Arqueiro (Encontro 2), capaz de se regenerar
+ * e alternar entre ataques, defesa tática e habilidade especial.
+ *
+ * @author Bruno Schwabe Patrício, Davi Nathan Hames
+ */
+
 public class Esqueleto extends Inimigo {
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
+	/**
+	 * Constrói o inimigo Esqueleto com os atributos de combate informados.
+	 *
+	 * @param nome           nome do inimigo
+	 * @param danoBase       dano base de ataque
+	 * @param vidaMaxima     vida máxima
+	 * @param vidaAtual      vida atual
+	 * @param estaDefendendo indica se inicia em postura de defesa
+	 */
+	
 	public Esqueleto(String nome, int danoBase, int vidaMaxima, int vidaAtual, boolean estaDefendendo) {
 		super(nome, danoBase, vidaMaxima, vidaAtual, estaDefendendo);
 	}
@@ -14,7 +31,15 @@ public class Esqueleto extends Inimigo {
 	
 	
 	// Ação automatica personalizada
-	
+	/**
+	 * Define a ação automática do Esqueleto: usa a habilidade especial a cada 3 turnos,
+	 * defende em turnos pares quando está com metade da vida ou menos (se ainda não
+	 * estiver defendendo) e realiza ataque básico nos demais turnos.
+	 *
+	 * @param alvo       personagem do jogador
+	 * @param turnoAtual número do turno corrente
+	 * @return relato textual da ação executada
+	 */
 	@Override
 	public String acaoAutomatica(Personagem alvo, int turnoAtual) {
 		
@@ -39,6 +64,13 @@ public class Esqueleto extends Inimigo {
 	}
 
 	
+	/**
+	 * Executa a habilidade Remontagem de Ossos, recuperando 15 pontos de vida
+	 * e atacando o alvo na mesma rodada.
+	 *
+	 * @param alvo personagem do jogador
+	 * @return relato textual da habilidade executada
+	 */
 	
 	@Override
 	public String usarHabilidade(Personagem alvo) {

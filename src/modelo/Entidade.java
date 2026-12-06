@@ -1,11 +1,18 @@
 package modelo;
 
 import java.io.Serializable;
-
 import excecoes.NomeInvalidoException;
 import excecoes.ObjetoNuloException;
 import excecoes.ValorMenorQue0Exception;
 import excecoes.ValorMenorQue1Exception;
+
+/**
+ * Classe abstrata base para todas as entidades de combate do jogo
+ * (heróis e inimigos), concentrando atributos vitais e ações comuns como
+ * atacar, defender, receber dano e receber cura.
+ *
+ * @author Bruno Schwabe Patrício, Davi Nathan Hames
+ */
 
 public abstract class Entidade implements Serializable{
 
@@ -22,7 +29,22 @@ public abstract class Entidade implements Serializable{
 	
 	// Atributo que vai controlar o estado de defesa:
 	private boolean estaDefendendo;
-
+	
+	
+	/**
+	 * Inicializa os atributos básicos de uma entidade de combate.
+	 *
+	 * @param nome           nome da entidade (mínimo de 3 caracteres)
+	 * @param danoBase       valor base de ataque (mínimo 1)
+	 * @param vidaMaxima     limite máximo de pontos de vida (mínimo 1)
+	 * @param vidaAtual      pontos de vida atuais (mínimo 0)
+	 * @param estaDefendendo indica se a entidade inicia em postura de defesa
+	 * @throws NomeInvalidoException   se o nome for inválido
+	 * @throws ValorMenorQue1Exception se danoBase ou vidaMaxima forem menores que 1
+	 * @throws ValorMenorQue0Exception se vidaAtual for negativa
+	 * @throws ObjetoNuloException     se algum parâmetro obrigatório for nulo
+	 */
+	
 	public Entidade(String nome, int danoBase, int vidaMaxima, int vidaAtual, boolean estaDefendendo)
 			throws NomeInvalidoException, ValorMenorQue1Exception, ValorMenorQue0Exception, ObjetoNuloException {
 		setNome(nome);
@@ -88,7 +110,18 @@ public abstract class Entidade implements Serializable{
 	}
 
 	// -----------------------------------------------
-
+	
+	
+	
+	/**
+	 * Aplica dano à entidade. Se estiver defendendo e o dano for maior ou igual a 2,
+	 * reduz o dano pela metade e encerra o estado de defesa. A vida nunca fica negativa.
+	 *
+	 * @param valor quantidade bruta de dano recebido (mínimo 1)
+	 * @return mensagem descrevendo a defesa (se houver) e o dano efetivo sofrido
+	 * @throws ValorMenorQue1Exception se o valor do dano for menor que 1
+	 */
+	
 	// Metodo de receber dano considerando atributo de defesa
 	public String receberDano(int valor) throws ValorMenorQue1Exception { 
 		
@@ -125,7 +158,16 @@ public abstract class Entidade implements Serializable{
 		return textoDeRetorno;
 
 	}
-
+	
+	
+	/**
+	 * Recupera pontos de vida da entidade, respeitando o limite de {@code vidaMaxima}.
+	 *
+	 * @param valor quantidade de pontos de vida a restaurar (mínimo 1)
+	 * @return mensagem informando a cura recebida
+	 * @throws ValorMenorQue1Exception se o valor da cura for menor que 1
+	 */
+	
 	public String receberCura(int valor) throws ValorMenorQue1Exception {
 		if (valor < 1) {
 			throw new ValorMenorQue1Exception("Cura Recebida");
@@ -141,7 +183,17 @@ public abstract class Entidade implements Serializable{
 		String textoDeRetorno = this.nome + " recebeu cura de " + valor + " unidades de vida !!! \n";
 		return textoDeRetorno;
 	}
-
+	
+	
+	/**
+	 * Executa um ataque básico contra outra entidade utilizando o {@code danoBase}.
+	 *
+	 * @param alvo entidade que receberá o ataque
+	 * @return relato textual do ataque e do dano aplicado ao alvo
+	 * @throws ObjetoNuloException     se o alvo for nulo
+	 * @throws ValorMenorQue1Exception se o dano aplicado for inválido
+	 */
+	
 	public String atacar(Entidade alvo) throws ObjetoNuloException, ValorMenorQue1Exception {
 		if (alvo == null) {
 			throw new ObjetoNuloException("Alvo");
@@ -150,13 +202,25 @@ public abstract class Entidade implements Serializable{
 		textoDeRetorno += alvo.receberDano(danoBase);
 		return textoDeRetorno;
 	}
-
+	
+	/**
+	 * Ativa a postura de defesa da entidade para reduzir o próximo dano recebido.
+	 *
+	 * @return mensagem confirmando a ativação da defesa
+	 */
+	
 	// Aqui o metodo de defesa muda o atribuo para true.
 	public String defender() {
 		this.estaDefendendo = true;
 		return this.nome + " ativou a defesa !!!\n";
 	}
 	
+	
+	/**
+	 * Retorna o caminho relativo do recurso de imagem associado à entidade.
+	 *
+	 * @return caminho da imagem no projeto
+	 */
 	public abstract String getCaminhoImagem();
 
 }
