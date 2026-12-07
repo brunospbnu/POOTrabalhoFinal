@@ -189,7 +189,7 @@ public class Partida implements Serializable {
 		lista.add(new Goblin("Goblin Batedor", 5, 30, 30, false));
 
 		// Inimigo 2 (Será o do Encontro 2)
-		lista.add(new Esqueleto("Esqueleto Arqueiro", 10, 45, 45, false));
+		lista.add(new Esqueleto("Esqueleto", 10, 45, 45, false));
 
 		// Inimigo 3 (Será o do Encontro 3 - O Boss)
 		lista.add(new Bruxa("Bruxa Sombria", 15, 80, 80, false));
