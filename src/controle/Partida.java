@@ -68,7 +68,7 @@ public class Partida implements Serializable {
 			personagemPartida = new Mago("Mago", 15, 80, 80, 100, 100, false, inventarioInicial, 40);
 			break;
 		case 2:
-			personagemPartida = new Arqueiro("Arqueiro", 20, 100, 100, 50, 50, false, inventarioInicial, 15);
+			personagemPartida = new Arqueiro("Arqueira", 20, 100, 100, 50, 50, false, inventarioInicial, 15);
 			break;
 		default:
 			throw new IllegalArgumentException("Classe inválida");
