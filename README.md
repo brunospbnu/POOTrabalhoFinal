@@ -38,14 +38,14 @@ Todos os heróis iniciam a partida com um inventário contendo **2 poções de c
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Guerreiro** | 150 | 25 | Força | 30 | 20 | **Quebra-Guarda:** causa o dobro do dano base (`danoBase * 2`). |
 | **Mago** | 80 | 15 | Mana | 100 | 40 | **Bola de Fogo:** causa o triplo do dano base (`danoBase * 3`). |
-| **Arqueiro** | 100 | 20 | Foco | 50 | 15 | **Flecha Divina:** causa `danoBase + 10` e ativa a postura de defesa. |
+| **Arqueira** | 100 | 20 | Foco | 50 | 15 | **Flecha Divina:** causa `danoBase + 10` e ativa a postura de defesa. |
 
 ### Inimigos (`modelo.Inimigo`)
 
 | Encontro | Inimigo | Vida Máx. | Dano Base | Recompensa | Comportamento Automático e Habilidade |
 | :---: | :--- | :---: | :---: | :---: | :--- |
 | **1** | **Goblin Batedor** | 30 | 5 | 250 pts | A cada 3 turnos usa **Evasiva Malandra** (ativa defesa e ataca). Nos demais turnos, ataca. |
-| **2** | **Esqueleto Arqueiro** | 45 | 10 | 300 pts | A cada 3 turnos usa **Remontagem de Ossos** (cura 15 de vida e ataca). Se estiver com $\le 50\%$ de vida em turnos pares (sem defesa ativa), defende. Nos demais turnos, ataca. |
+| **2** | **Esqueleto** | 45 | 10 | 300 pts | A cada 3 turnos usa **Remontagem de Ossos** (cura 15 de vida e ataca). Se estiver com $\le 50\%$ de vida em turnos pares (sem defesa ativa), defende. Nos demais turnos, ataca. |
 | **3 (Chefe)** | **Bruxa Sombria** | 80 | 15 | 400 pts | A cada 2 turnos usa **Cura do Submundo** (ativa defesa, cura 20 de vida e ataca). Se estiver com $\le 50\%$ de vida em turnos divisíveis por 7 (sem defesa ativa), defende. Nos demais turnos, ataca. |
 
 ---
