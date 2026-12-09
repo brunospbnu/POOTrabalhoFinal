@@ -1,0 +1,82 @@
+========================================================================
+GUARDIÕES DA RELÍQUIA - INSTRUÇÕES DE EXECUÇÃO, TESTES E EMPACOTAMENTO
+========================================================================
+Projeto: POOTrabalhoFinal (Java Swing / MVC)
+Autores: Bruno Schwabe Patrício e Davi Nathan Hames
+Pré-requisito: Java 21 (JDK ou JRE instalado e configurado no PATH)
+
+------------------------------------------------------------------------
+1. COMO EXECUTAR O JOGO
+------------------------------------------------------------------------
+
+[Opção A - Pelo arquivo executável .jar (fora do Eclipse)]
+1. Pelo Prompt de Comando (cmd) ou PowerShell:
+   - Navegue até a pasta onde está o arquivo .jar:
+     cd C:\Users\bruno\git\POOTrabalhoFinal
+   - Execute o comando:
+     java -jar GuardioesDaReliquia.jar
+
+2. Por duplo clique (Windows):
+   - Basta clicar duas vezes em GuardioesDaReliquia.jar.
+   - Caso o Windows tente abrir com outro programa (como WinRAR),
+     clique com o botão direito -> Abrir com -> Java(TM) Platform SE binary.
+
+[Opção B - Pelo Eclipse]
+1. Abra o projeto POOTrabalhoFinal no Eclipse.
+2. No Project Explorer, navegue até: src/visao/Menu.java
+3. Clique com o botão direito em Menu.java -> Run As -> Java Application.
+
+------------------------------------------------------------------------
+2. COMO EXECUTAR OS TESTES AUTOMATIZADOS (JUNIT 5)
+------------------------------------------------------------------------
+1. No Eclipse, navegue até: src/testes/GuardioesDaReliquiaTest.java
+2. Clique com o botão direito sobre o arquivo -> Run As -> JUnit Test.
+3. Aguarde a execução na aba JUnit.
+   - Resultado esperado: 14/14 testes aprovados (barra verde).
+   - Observação: os testes de save e ranking utilizam @TempDir e não
+     alteram os arquivos reais de partidaSalva.dat ou ranking.txt.
+
+------------------------------------------------------------------------
+3. COMO GERAR O JAVADOC (DOCUMENTAÇÃO HTML)
+------------------------------------------------------------------------
+1. No menu superior do Eclipse, clique em: Project -> Generate Javadoc...
+2. Na Tela 1 (Javadoc Generation):
+   - Verifique se o comando aponta para o javadoc.exe do Java 21.
+   - Marque o projeto POOTrabalhoFinal (opcional: expanda src e desmarque
+     o pacote "testes" para documentar apenas o código do jogo).
+   - Em "Create Javadoc for members with visibility", selecione: Public.
+   - Em "Use standard doclet", confirme o Destination na pasta doc:
+     C:\Users\bruno\git\POOTrabalhoFinal\doc
+   - Clique em Next.
+3. Na Tela 2:
+   - Deixe marcada a opção "@author" em "Document these tags".
+   - Clique em Next.
+4. Na Tela 3:
+   - Em "Extra Javadoc options", digite exatamente:
+     -encoding UTF-8 -charset UTF-8
+   - Em "JRE source compatibility", selecione: 21.
+   - (Opcional) Marque "Open generated index file in browser".
+5. Clique em Finish.
+6. Para visualizar depois, abra o arquivo: doc/index.html no navegador.
+
+------------------------------------------------------------------------
+4. COMO GERAR NOVAMENTE O ARQUIVO .JAR EXECUTÁVEL
+------------------------------------------------------------------------
+1. Antes de exportar, execute a classe src/visao/Menu.java pelo menos
+   uma vez no Eclipse (Run As -> Java Application) e feche a janela.
+   Isso garante que a configuração de inicialização exista.
+2. Clique com o botão direito sobre o projeto POOTrabalhoFinal.
+3. Vá em: Export... -> expanda a pasta Java -> selecione "Runnable JAR file"
+   -> clique em Next.
+4. Preencha as opções:
+   - Launch configuration: Menu - POOTrabalhoFinal
+   - Export destination: clique em Browse... e salve como
+     C:\Users\bruno\git\POOTrabalhoFinal\GuardioesDaReliquia.jar
+   - Library handling: selecione "Extract required libraries into
+     generated JAR".
+5. Clique em Finish.
+   - Se aparecer um aviso amarelo (warnings) sobre bibliotecas do JUnit,
+     clique em OK normalmente.
+6. Valide o novo .jar abrindo o Prompt de Comando na pasta do projeto e
+   executando:
+   java -jar GuardioesDaReliquia.jar
