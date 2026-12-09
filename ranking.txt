@@ -1,0 +1,13 @@
+GUARDIOES_DA_RELIQUIA_RANKING;1
+NOME;CLASSE;PONTUACAO;RESULTADO
+Bruno;Mago;940;Vitória
+Davi;Guerreiro;915;Vitória
+Ana;Arqueiro;890;Vitória
+Carlos;Guerreiro;890;Vitória
+Fernanda;Mago;850;Vitória
+Lucas;Arqueiro;820;Vitória
+Mariana;Guerreiro;795;Vitória
+Rafael;Mago;760;Vitória
+Beatriz;Arqueiro;0;Derrota
+Gabriel;Guerreiro;0;Derrota
+João;Mago;0;Derrota
